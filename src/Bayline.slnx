@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/WorkOrders/">
+    <Project Path="Services/WorkOrders/WorkOrders.API/WorkOrders.API.csproj" />
+    <Project Path="Services/WorkOrders/WorkOrders.Application/WorkOrders.Application.csproj" />
+    <Project Path="Services/WorkOrders/WorkOrders.Domain/WorkOrders.Domain.csproj" />
+    <Project Path="Services/WorkOrders/WorkOrders.Persistence/WorkOrders.Persistence.csproj" />
+  </Folder>
+</Solution>
