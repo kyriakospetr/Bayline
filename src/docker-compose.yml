@@ -1,0 +1,37 @@
+services:
+  workorders-db:
+    image: postgres:17-alpine
+    container_name: workorders-db
+    environment:
+      POSTGRES_DB: workorders
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - workorders_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d workorders"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  workorders-api:
+    build:
+      context: .
+      dockerfile: Services/WorkOrders/WorkOrders.API/Dockerfile
+    container_name: workorders-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__WorkOrdersDb: "Host=workorders-db;Port=5432;Database=workorders;Username=postgres;Password=postgres_dev_password"
+    ports:
+      - "5001:8080"
+    depends_on:
+      workorders-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  workorders_pgdata:
