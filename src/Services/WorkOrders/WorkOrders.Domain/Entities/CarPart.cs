@@ -4,7 +4,7 @@ namespace WorkOrders.Domain.Entities;
 
 public sealed partial class CarPart : EntityBase
 {
-    public string PartNumber { get; private set; } = string.Empty;
+    public string PartNumber { get; private init; } = string.Empty;
     public string Name { get; private set; } = string.Empty;
     public string? Brand { get; private set; }
     

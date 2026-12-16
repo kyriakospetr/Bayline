@@ -11,7 +11,4 @@ public abstract partial class WorkOrderLine : EntityBase
     public abstract decimal NetTotal { get; }
     public decimal VatAmount => Math.Round(NetTotal * VatRate, 2);
     public decimal GrossTotal => NetTotal + VatAmount;
-    
-    // EF Discriminator
-    public string TypeDiscriminator { get; init; } = null!;
 }
