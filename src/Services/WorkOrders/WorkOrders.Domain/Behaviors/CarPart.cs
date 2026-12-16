@@ -42,6 +42,26 @@ public sealed partial class CarPart
         AdjustStock(quantity);
     }
     
+    public void UpdateDetails(string name, string? brand, int minimumStockThreshold)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentOutOfRangeException.ThrowIfNegative(minimumStockThreshold);
+
+        Name = name.Trim();
+        Brand = string.IsNullOrWhiteSpace(brand) ? null : brand.Trim();
+        MinimumStockThreshold = minimumStockThreshold;
+    }
+    
+    public void ChangeUnitPrice(decimal newUnitPriceNet)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(newUnitPriceNet);
+
+        if (UnitPriceNet == newUnitPriceNet)
+            return;
+
+        UnitPriceNet = newUnitPriceNet;
+    }
+    
     private void AdjustStock(int delta)
     {
         if (delta == 0)

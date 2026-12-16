@@ -32,6 +32,10 @@ internal class WorkOrderEntityConfiguration : EntityConfiguration<WorkOrder>
             .SetPropertyAccessMode(PropertyAccessMode.Field);
         
         builder.Property(e => e.CreatedAtUtc).IsRequired();
+        
+        builder.Ignore(e => e.NetTotal);
+        builder.Ignore(e => e.VatTotal);
+        builder.Ignore(e => e.GrossTotal);
 
     }
 }

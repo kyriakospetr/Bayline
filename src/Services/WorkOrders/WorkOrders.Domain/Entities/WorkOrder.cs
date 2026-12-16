@@ -13,11 +13,15 @@ public partial class WorkOrder : EntityBase
     public int CustomerId { get; private init; }
     public int? MechanicId { get; private set; }
     
-    public int OdometerKm { get; private set; }
+    public int OdometerKm { get; private init; }
     
     private readonly List<WorkOrderLine> _lines = [];
     public IReadOnlyList<WorkOrderLine> Lines => _lines.AsReadOnly();
     public DateTime CreatedAtUtc { get; private init; }
     public DateTime? CompletedAtUtc { get; private set; }
+    
+    public decimal NetTotal => _lines.Sum(l => l.NetTotal);
+    public decimal VatTotal => _lines.Sum(l => l.VatAmount);
+    public decimal GrossTotal => _lines.Sum(l => l.GrossTotal);
     
 }

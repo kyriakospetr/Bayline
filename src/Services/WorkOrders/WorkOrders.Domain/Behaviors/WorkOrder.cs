@@ -87,6 +87,26 @@ public partial class WorkOrder
 
         _lines.Remove(line);
     }
+    
+    public void UpdateDetails(string title, string? description)
+    {
+        EnsureNotClosed();
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+
+        Title = title.Trim();
+        Description = description?.Trim() ?? string.Empty;
+    }
+    
+    public void AssignMechanic(int mechanicId)
+    {
+        EnsureNotClosed();
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(mechanicId);
+
+        if (MechanicId == mechanicId)
+            return;
+
+        MechanicId = mechanicId;
+    }
 
     private void EnsureNotClosed()
     {
