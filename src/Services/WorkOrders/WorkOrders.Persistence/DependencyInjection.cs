@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using WorkOrders.Persistence.Repositories;
 
 namespace WorkOrders.Persistence;
 
@@ -14,6 +15,9 @@ public static class DependencyInjection
         {
 
         });
+        services.AddScoped(typeof(Repository<>));
+        services.AddScoped(typeof(WordOrderRepository));
+        
         
         return services;
     }
