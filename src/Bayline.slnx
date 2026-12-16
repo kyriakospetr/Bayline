@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="Blocks.Domain/Blocks.Domain.csproj" />
+  </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/WorkOrders/">
     <Project Path="Services/WorkOrders/WorkOrders.API/WorkOrders.API.csproj" />
