@@ -1,10 +1,10 @@
+using Blocks.Domain;
 using WorkOrders.Domain.Enums;
 
 namespace WorkOrders.Domain.Entities;
 
-public partial class WorkOrder 
+public partial class WorkOrder : EntityBase
 {
-    public int Id { get; private init; }
     public string Title { get; private set; } = string.Empty;
     public string Description { get; private set; } = string.Empty;
     public WorkOrderStatus Status { get; private set; }

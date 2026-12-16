@@ -1,8 +1,9 @@
+using Blocks.Domain;
+
 namespace WorkOrders.Domain.Entities;
 
-public abstract partial class WorkOrderLine
+public abstract partial class WorkOrderLine : EntityBase
 {
-    public int Id { get; private init; }
     public int WorkOrderId { get; private init; }
     public string Title { get; private set; } = string.Empty;
     public decimal VatRate { get; private set; } 
