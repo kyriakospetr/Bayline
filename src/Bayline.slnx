@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/BuildingBlocks/">
-    <Project Path="Blocks.Core/Blocks.Core.csproj" />
-    <Project Path="Blocks.Domain/Blocks.Domain.csproj" />
-    <Project Path="Blocks.EntityFramework/Blocks.EntityFramework.csproj" />
-    <Project Path="Blocks.Exceptions/Blocks.Exceptions.csproj" />
+    <Project Path="BuildingBlocks/Blocks.Core/Blocks.Core.csproj" />
+    <Project Path="BuildingBlocks/Blocks.Domain/Blocks.Domain.csproj" />
+    <Project Path="BuildingBlocks/Blocks.EntityFramework/Blocks.EntityFramework.csproj" />
+    <Project Path="BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj" />
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/WorkOrders/">

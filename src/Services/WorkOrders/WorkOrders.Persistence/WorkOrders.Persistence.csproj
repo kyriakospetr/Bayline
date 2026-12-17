@@ -9,6 +9,8 @@
     <ItemGroup>
       <ProjectReference Include="..\..\..\Blocks.Core\Blocks.Core.csproj" />
       <ProjectReference Include="..\..\..\Blocks.EntityFramework\Blocks.EntityFramework.csproj" />
+      <ProjectReference Include="..\..\..\BuildingBlocks\Blocks.Core\Blocks.Core.csproj" />
+      <ProjectReference Include="..\..\..\BuildingBlocks\Blocks.EntityFramework\Blocks.EntityFramework.csproj" />
       <ProjectReference Include="..\WorkOrders.Application\WorkOrders.Application.csproj" />
     </ItemGroup>
 
